@@ -29,4 +29,18 @@ public class DeadfishTest
         var actual = Deadfish.Parse("iio");
         Assert.That(actual, Is.EqualTo([ 2 ]));
     }
+
+    [Test]
+    public void Decrement()
+    {
+        var actual = Deadfish.Parse("do");
+        Assert.That(actual, Is.EqualTo([ -1 ]));
+    }
+
+    [Test]
+    public void DecrementSquare()
+    {
+        var actual = Deadfish.Parse("dso");
+        Assert.That(actual, Is.EqualTo([ 1 ]));
+    }
 }

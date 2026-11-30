@@ -4,15 +4,23 @@ public class Deadfish
 {
     public static int[] Parse(string input)
     {
-        var commandStack = new Stack<char>(input);
+        var commandStack = new Stack<char>(input.Reverse());
 
         var value = 0;
         while (commandStack.Any())
         {
             var character = commandStack.Pop();
+            if(character == 'd')
+            {
+                value--;
+            }
             if(character == 'i')
             {
-                value ++;
+                value++;
+            }
+            if(character == 's')
+            {
+                value *= value;
             }
         }
 
