@@ -7,6 +7,7 @@ public class Deadfish
         var commandStack = new Stack<char>(input.Reverse());
 
         var value = 0;
+        var result = new List<int>();
         while (commandStack.Any())
         {
             var character = commandStack.Pop();
@@ -22,8 +23,12 @@ public class Deadfish
             {
                 value *= value;
             }
+            if(character == 'o')
+            {
+                result.Add(value);
+            }
         }
-
-        return [ value ];
+        
+        return result.ToArray();
     }
 }

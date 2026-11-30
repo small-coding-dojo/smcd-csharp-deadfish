@@ -43,4 +43,13 @@ public class DeadfishTest
         var actual = Deadfish.Parse("dso");
         Assert.That(actual, Is.EqualTo([ 1 ]));
     }
+
+    [Test]
+    public void DoubleOutput()
+    {
+        var actual = Deadfish.Parse("oo");
+        Assert.That(actual, Is.EqualTo([ 0, 0 ]));
+    }
+
+    
 }
